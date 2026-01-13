@@ -1,2 +1,7 @@
-a.out
 profile.json
+sync
+threads
+nonblocking
+select
+epoll
+io_uring
