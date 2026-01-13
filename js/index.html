@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<meta charset="utf-8">
+<script>
+function callbacks(cb) {
+    alert("Going to step1!");
+    setTimeout(function() {
+        alert("Going to step2!");
+        setTimeout(function() {
+            alert("Done!");
+            cb(42);
+        }, 1000);
+    }, 2000);
+}
+
+function sleep(delay) {
+    return new Promise((resolve) => setTimeout(resolve, delay));
+}
+
+function promise(cb) {
+    alert("Going to step1!");
+    sleep(2000).then(function() {
+        alert("Going to step2!");
+        sleep(1000).then(function() {
+            alert("Done!");
+            cb(42);
+        });
+    });
+}
+
+function promises() {
+    alert("Going to step1!");
+    return sleep(2000).then(function() {
+        alert("Going to step2!");
+        return sleep(1000);
+    }).then(function() {
+        alert("Done!");
+        return 42;
+    });
+}
+
+async function async_fn() {
+    alert("Going to step1!");
+    await sleep(2000);
+    alert("Going to step2!");
+    await sleep(1000);
+    return 42;
+}
+
+async function main() {
+    callbacks(alert);
+    // promise(alert);
+    // promises(alert).then(alert);
+    // alert(await async_fn());
+}
+main();
+</script>
